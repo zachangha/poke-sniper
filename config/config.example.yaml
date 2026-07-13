@@ -1,0 +1,37 @@
+# poke-sniper configuration template.
+#
+# Copy this file to config/local.yaml and fill in real values.
+# config/local.yaml is gitignored, so your personal product list and store
+# info never get committed.
+
+# List of products to monitor. Add one entry per product/retailer combo you
+# want tracked (the same product at two retailers = two entries).
+products:
+  - name: "Pokemon TCG Scarlet & Violet Booster Box"  # human-readable label, used in notifications
+    retailer: "target"                                 # "target" or "pokemon_center"
+    sku: "94336414"                                     # Target: TCIN (product ID from the URL/product page)
+    variant_id: null                                    # Pokemon Center: variant/SKU ID for a specific item option, if applicable
+    target_price_max: 119.99                            # only notify if price is at or below this amount (USD)
+
+  - name: "Pokemon TCG Elite Trainer Box"
+    retailer: "pokemon_center"
+    sku: null                                           # not used for Pokemon Center; use variant_id instead
+    variant_id: "12345-ETB"
+    target_price_max: 49.99
+
+# Per-retailer settings.
+retailers:
+  target:
+    polling_interval_seconds: 60   # how often to check Target for this retailer's products
+    store_id: "1234"                # Target store number, used for in-store availability checks
+    zip: "55401"                    # zip code, used for shipping/local availability checks
+
+  pokemon_center:
+    polling_interval_seconds: 90   # Pokemon Center has no store/zip concept (ships only), so just a polling interval
+
+# Notification settings.
+notifications:
+  discord_webhook_url: "https://discord.com/api/webhooks/PLACEHOLDER/PLACEHOLDER"
+  # ^ Real value should go in .env as DISCORD_WEBHOOK_URL instead of here.
+  # This placeholder documents the field; src/config.py prefers the .env value
+  # when both are present.
